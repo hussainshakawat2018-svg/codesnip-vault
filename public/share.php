@@ -33,7 +33,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <p class="text-secondary mb-4">
                     This snippet does not exist, has been deleted, or the owner has turned off public sharing.
                 </p>
-                <a href="/codesnip-vault/" class="btn btn-primary">Go to Home</a>
+                <a href="<?php echo BASE_PATH; ?>/" class="btn btn-primary">Go to Home</a>
             </div>
         <?php else: ?>
             <?php $langClass = 'lang-' . preg_replace('/[^a-z0-9]/', '', strtolower($snippet['language'])); ?>
@@ -47,7 +47,7 @@ require_once __DIR__ . '/../includes/header.php';
                         Shared snippet &middot; Created on <?php echo date('M d, Y', strtotime($snippet['created_at'])); ?>
                     </p>
                 </div>
-                <a href="/codesnip-vault/" class="btn btn-sm gh-btn">CodeSnip Vault Home</a>
+                <a href="<?php echo BASE_PATH; ?>/" class="btn btn-sm gh-btn">CodeSnip Vault Home</a>
             </div>
 
             <div class="gh-gist-card mb-4">

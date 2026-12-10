@@ -1,4 +1,5 @@
 <?php 
+require_once __DIR__ . '/../config/app.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -15,17 +16,18 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CodeSnip Vault</title>
+    <meta name="base-path" content="<?php echo htmlspecialchars(BASE_PATH, ENT_QUOTES, 'UTF-8'); ?>">
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/codesnip-vault/assets/css/style.css">
+    <link rel="stylesheet" href="<?php echo BASE_PATH; ?>/assets/css/style.css">
 </head>
 <body>
 
 <!-- GitHub-style Header Bar -->
 <nav class="navbar navbar-expand-lg gh-navbar sticky-top">
     <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="/codesnip-vault/">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="<?php echo BASE_PATH; ?>/">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="16 18 22 12 16 6"></polyline>
                 <polyline points="8 6 2 12 8 18"></polyline>
@@ -47,27 +49,27 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
                 <?php if (isset($_SESSION['user_id'])): ?>
                     <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
                         <li class="nav-item">
-                            <a class="nav-link gh-nav-link <?php echo ($currentPage === 'admin.php') ? 'active' : ''; ?>" href="/codesnip-vault/public/admin.php">🛡️ Admin</a>
+                            <a class="nav-link gh-nav-link <?php echo ($currentPage === 'admin.php') ? 'active' : ''; ?>" href="<?php echo BASE_PATH; ?>/public/admin.php">🛡️ Admin</a>
                         </li>
                     <?php endif; ?>
                     <li class="nav-item">
-                        <a class="nav-link gh-nav-link <?php echo ($currentPage === 'dashboard.php') ? 'active' : ''; ?>" href="/codesnip-vault/public/dashboard.php">Snippets</a>
+                        <a class="nav-link gh-nav-link <?php echo ($currentPage === 'dashboard.php') ? 'active' : ''; ?>" href="<?php echo BASE_PATH; ?>/public/dashboard.php">Snippets</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link gh-nav-link <?php echo ($currentPage === 'snippet_form.php') ? 'active' : ''; ?>" href="/codesnip-vault/public/snippet_form.php">+ New</a>
+                        <a class="nav-link gh-nav-link <?php echo ($currentPage === 'snippet_form.php') ? 'active' : ''; ?>" href="<?php echo BASE_PATH; ?>/public/snippet_form.php">+ New</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link gh-nav-link <?php echo ($currentPage === 'profile.php') ? 'active' : ''; ?>" href="/codesnip-vault/public/profile.php">Profile</a>
+                        <a class="nav-link gh-nav-link <?php echo ($currentPage === 'profile.php') ? 'active' : ''; ?>" href="<?php echo BASE_PATH; ?>/public/profile.php">Profile</a>
                     </li>
                     <li class="nav-item ms-lg-1">
-                        <a class="nav-link gh-nav-link text-danger" href="/codesnip-vault/public/logout.php">Sign out</a>
+                        <a class="nav-link gh-nav-link text-danger" href="<?php echo BASE_PATH; ?>/public/logout.php">Sign out</a>
                     </li>
                 <?php else: ?>
                     <li class="nav-item">
-                        <a class="nav-link gh-nav-link <?php echo ($currentPage === 'login.php') ? 'active' : ''; ?>" href="/codesnip-vault/public/login.php">Sign in</a>
+                        <a class="nav-link gh-nav-link <?php echo ($currentPage === 'login.php') ? 'active' : ''; ?>" href="<?php echo BASE_PATH; ?>/public/login.php">Sign in</a>
                     </li>
                     <li class="nav-item ms-lg-1">
-                        <a class="btn btn-primary btn-sm px-3" href="/codesnip-vault/public/signup.php">Sign up</a>
+                        <a class="btn btn-primary btn-sm px-3" href="<?php echo BASE_PATH; ?>/public/signup.php">Sign up</a>
                     </li>
                 <?php endif; ?>
             </ul>

@@ -1,6 +1,8 @@
 // CodeSnip Vault - Custom JavaScript
 
 document.addEventListener('DOMContentLoaded', () => {
+    const BASE_PATH = document.querySelector('meta[name="base-path"]')?.content || '';
+
     // 1. Copy to clipboard handler
     document.querySelectorAll('.copy-btn').forEach(button => {
         button.addEventListener('click', async () => {
@@ -40,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
             button.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Deleting...';
 
             try {
-                const response = await fetch('/codesnip-vault/public/delete_snippet.php', {
+                const response = await fetch(`${BASE_PATH}/public/delete_snippet.php`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -118,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Persist to session & database via Fetch
             try {
-                await fetch('/codesnip-vault/public/toggle_theme.php', {
+                await fetch(`${BASE_PATH}/public/toggle_theme.php`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ dark_mode: isDarkInt })
@@ -233,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (searchSpinner) searchSpinner.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span>';
 
         try {
-            const url = `/codesnip-vault/api/snippets.php?search=${encodeURIComponent(query)}&language=${encodeURIComponent(lang)}`;
+            const url = `${BASE_PATH}/api/snippets.php?search=${encodeURIComponent(query)}&language=${encodeURIComponent(lang)}`;
             const res = await fetch(url);
             const data = await res.json();
 
@@ -271,7 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!id || !confirm('Are you sure you want to delete this snippet?')) return;
                 btn.disabled = true;
                 btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Deleting...';
-                const res = await fetch('/codesnip-vault/public/delete_snippet.php', {
+                const res = await fetch(`${BASE_PATH}/public/delete_snippet.php`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ id })

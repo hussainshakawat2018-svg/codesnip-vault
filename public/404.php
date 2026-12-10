@@ -13,15 +13,15 @@ require_once __DIR__ . '/../includes/header.php';
                 Oops! The page or code snippet you're looking for doesn't exist, has been removed, or the link is expired.
             </p>
             <div class="d-flex justify-content-center gap-2 flex-wrap">
-                <a href="/codesnip-vault/" class="btn btn-outline-secondary px-4 py-2">
+                <a href="<?php echo BASE_PATH; ?>/" class="btn btn-outline-secondary px-4 py-2">
                     ← Go to Home
                 </a>
                 <?php if (isset($_SESSION['user_id'])): ?>
-                    <a href="/codesnip-vault/public/dashboard.php" class="btn btn-primary px-4 py-2">
+                    <a href="<?php echo BASE_PATH; ?>/public/dashboard.php" class="btn btn-primary px-4 py-2">
                         My Dashboard
                     </a>
                 <?php else: ?>
-                    <a href="/codesnip-vault/public/login.php" class="btn btn-primary px-4 py-2">
+                    <a href="<?php echo BASE_PATH; ?>/public/login.php" class="btn btn-primary px-4 py-2">
                         Log In
                     </a>
                 <?php endif; ?>
