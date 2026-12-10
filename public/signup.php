@@ -56,32 +56,32 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
             <?php endif; ?>
 
-            <form method="POST" action="" id="signupForm">
+            <form method="POST" action="" id="signupForm" autocomplete="off">
                 <?php echo Csrf::field(); ?>
                 <div class="mb-3">
                     <label for="username" class="form-label">Username</label>
                     <input type="text" class="form-control" id="username" name="username" 
                            placeholder="e.g. alex_coder"
-                           value="<?php echo htmlspecialchars($_POST['username'] ?? ''); ?>" required autofocus>
+                           value="<?php echo htmlspecialchars($_POST['username'] ?? ''); ?>" autocomplete="off" required autofocus>
                 </div>
 
                 <div class="mb-3">
                     <label for="email" class="form-label">Email</label>
                     <input type="email" class="form-control" id="email" name="email" 
                            placeholder="you@example.com"
-                           value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>" required>
+                           value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>" autocomplete="off" required>
                 </div>
 
                 <div class="mb-3">
                     <label for="password" class="form-label">Password</label>
                     <input type="password" class="form-control" id="password" name="password" 
-                           placeholder="At least 6 characters" required minlength="6">
+                           placeholder="At least 6 characters" autocomplete="new-password" required minlength="6">
                 </div>
 
                 <div class="mb-3">
                     <label for="confirm_password" class="form-label">Confirm Password</label>
                     <input type="password" class="form-control" id="confirm_password" name="confirm_password" 
-                           placeholder="Re-type password" required minlength="6">
+                           placeholder="Re-type password" autocomplete="new-password" required minlength="6">
                     <div id="passwordMismatchMsg" class="text-danger small mt-1 d-none">Passwords do not match!</div>
                 </div>
 

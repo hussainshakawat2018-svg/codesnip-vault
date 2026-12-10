@@ -59,19 +59,19 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="alert alert-danger py-2"><?php echo htmlspecialchars($error); ?></div>
             <?php endif; ?>
 
-            <form method="POST" action="">
+            <form method="POST" action="" autocomplete="off">
                 <?php echo Csrf::field(); ?>
                 <div class="mb-3">
                     <label for="identifier" class="form-label">Username or Email</label>
                     <input type="text" class="form-control" id="identifier" name="identifier" 
                            placeholder="Enter your username or email"
-                           value="<?php echo htmlspecialchars($_POST['identifier'] ?? ''); ?>" required autofocus>
+                           value="<?php echo htmlspecialchars($_POST['identifier'] ?? ''); ?>" autocomplete="off" required autofocus>
                 </div>
 
                 <div class="mb-3">
                     <label for="password" class="form-label">Password</label>
                     <input type="password" class="form-control" id="password" name="password" 
-                           placeholder="Enter your password" required>
+                           placeholder="Enter your password" autocomplete="new-password" required>
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100 py-2">Log In</button>
