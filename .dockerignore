@@ -1,0 +1,4 @@
+.git
+.gitignore
+config/local.php
+*.log
