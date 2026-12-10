@@ -17,11 +17,11 @@ require_once __DIR__ . '/../includes/header.php';
                     ← Go to Home
                 </a>
                 <?php if (isset($_SESSION['user_id'])): ?>
-                    <a href="dashboard.php" class="btn btn-primary px-4 py-2">
+                    <a href="/codesnip-vault/public/dashboard.php" class="btn btn-primary px-4 py-2">
                         My Dashboard
                     </a>
                 <?php else: ?>
-                    <a href="login.php" class="btn btn-primary px-4 py-2">
+                    <a href="/codesnip-vault/public/login.php" class="btn btn-primary px-4 py-2">
                         Log In
                     </a>
                 <?php endif; ?>
